@@ -10,7 +10,7 @@ Klassisches Neon-Arcade **Table Tennis / Pong** für Android – mit **Jetpack C
 - **Rangliste & Spieler** mit Punktevergabe (SharedPreferences)
 - **Imagine-Assets**: Hero-Menü, Schwierigkeits-Kacheln, Sieg-Trophy, Launcher-Icon
 - Physikalischer Ball + Spin, Sound/Haptik, Pause/Neustart
-- Landscape, Target **API 36**
+- Landscape, Target **API 36**, compileSdk 37.1
 
 ## Package
 
@@ -18,7 +18,7 @@ Klassisches Neon-Arcade **Table Tennis / Pong** für Android – mit **Jetpack C
 |---|---|
 | **App-Name** | Lumina PingPong |
 | **applicationId** | `com.luminapingpong.app` |
-| **version** | 1.0.0 (versionCode 1) |
+| **version** | 1.4.3 (versionCode 18) – Play live: 1.4.2 (17) |
 | **Min SDK** | 24 |
 | **Target SDK** | 36 |
 
@@ -62,3 +62,22 @@ Play-Assets liegen in `play/`:
 - Keine Backend-Abhängigkeit (lokal)
 
 Erstellt mit Grok (xAI) + Imagine – 2026.
+
+## Stand Dezember 2026 (Version 1.4.3 / versionCode 18)
+
+| Werkzeug / Bibliothek | Version |
+|---|---|
+| Android Gradle Plugin | 9.5.3 (eingebautes Kotlin) |
+| Gradle Wrapper | 9.9.3 |
+| Kotlin / Compose-Compiler | 2.5.0 |
+| compileSdk / targetSdk / minSdk | 37.1 / 36 / 24 |
+| Compose BOM | 2026.12.00 |
+| Firebase BoM | 35.2.0 (Hauptmodule statt -ktx) |
+| Play Games v2 | 22.1.0 |
+| play-services-auth | 21.6.0 (22.x entfernt GoogleSignIn – Umstieg auf Credential Manager noch offen) |
+
+Build: Android Studio JBR (`C:\Program Files\Android\Android Studio1\jbr`), `gradle.properties` nutzt
+`-XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=512m` (sonst C2-Absturz auf diesem PC).
+
+Versionsverwaltung: lokales Git-Repo, Tag `v1.4.2` = Play-Stand 24.09.2026. Keystore, `keystore.properties`,
+`google-services.json` und Play-Service-Account sind per `.gitignore` ausgeschlossen.
