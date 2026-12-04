@@ -226,6 +226,11 @@ class GameState {
 
     var difficulty: Difficulty = Difficulty.MEDIUM
 
+    /** Ereignisse fuer Ton/Vibration (optional, vom UI gesetzt). */
+    var onPaddleHit: (() -> Unit)? = null
+    var onWallBounce: (() -> Unit)? = null
+    var onPointScored: (() -> Unit)? = null
+
     /** Basis-Horizontaltempo (px/s) vor Schwierigkeits-Multiplikator */
     private val baseSpeed = 560f
     private val paddleHeightFactor = 0.20f
@@ -308,9 +313,11 @@ class GameState {
         if (ballY - ballRadius < 0f) {
             ballY = ballRadius
             vy = -vy * 0.995f
+            onWallBounce?.invoke()
         } else if (ballY + ballRadius > height) {
             ballY = height - ballRadius
             vy = -vy * 0.995f
+            onWallBounce?.invoke()
         }
 
         val hitBoost = 1.055f + (difficulty.speedMultiplier - 1f) * 0.025f
@@ -334,6 +341,7 @@ class GameState {
             vy = vy.coerceIn(-vyLimit, vyLimit)
             rallyCount++
             lastHitTime = System.currentTimeMillis()
+            onPaddleHit?.invoke()
         }
 
         // --- Right paddle collision ---
@@ -352,15 +360,18 @@ class GameState {
             vy = vy.coerceIn(-vyLimit, vyLimit)
             rallyCount++
             lastHitTime = System.currentTimeMillis()
+            onPaddleHit?.invoke()
         }
 
         // --- Scoring ---
         if (ballX < 0f) {
             rightScore++
+            onPointScored?.invoke()
             checkWin()
             if (winner == null) resetBall(serveToRight = true)
         } else if (ballX > width) {
             leftScore++
+            onPointScored?.invoke()
             checkWin()
             if (winner == null) resetBall(serveToRight = false)
         }
@@ -390,45 +401,62 @@ class GameState {
 }
 
 class HapticAndSound(private val context: Context) {
-    private val toneGen = ToneGenerator(AudioManager.STREAM_MUSIC, 70)
-    private val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val vm = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-        vm.defaultVibrator
-    } else {
-        @Suppress("DEPRECATION")
-        context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+    private val toneGen: ToneGenerator? = try {
+        ToneGenerator(AudioManager.STREAM_MUSIC, 70)
+    } catch (e: RuntimeException) {
+        null
+    }
+    private val vibrator: Vibrator? = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+        }
+    } catch (e: RuntimeException) {
+        null
+    }
+    private var lastWallToneMs = 0L
+
+    private fun tone(type: Int, ms: Int) {
+        try { toneGen?.startTone(type, ms) } catch (_: RuntimeException) { }
     }
 
     fun hitPaddle() {
-        toneGen.startTone(ToneGenerator.TONE_PROP_BEEP, 35)
+        tone(ToneGenerator.TONE_PROP_BEEP, 35)
         vibrate(18)
     }
 
     fun wallBounce() {
-        toneGen.startTone(ToneGenerator.TONE_CDMA_KEYPAD_VOLUME_KEY_LITE, 22)
+        // Nicht öfter als alle 60 ms, damit nichts knattert
+        val now = System.currentTimeMillis()
+        if (now - lastWallToneMs < 60) return
+        lastWallToneMs = now
+        tone(ToneGenerator.TONE_CDMA_KEYPAD_VOLUME_KEY_LITE, 22)
     }
 
     fun scorePoint() {
-        toneGen.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 120)
+        tone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 120)
         vibrate(35)
     }
 
     private fun vibrate(millis: Long) {
-        vibrator?.let {
+        val v = vibrator ?: return
+        try {
+            if (!v.hasVibrator()) return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                it.vibrate(VibrationEffect.createOneShot(millis, VibrationEffect.DEFAULT_AMPLITUDE))
+                v.vibrate(VibrationEffect.createOneShot(millis, VibrationEffect.DEFAULT_AMPLITUDE))
             } else {
                 @Suppress("DEPRECATION")
-                it.vibrate(millis)
+                v.vibrate(millis)
             }
-        }
+        } catch (_: RuntimeException) { }
     }
 
     fun release() {
-        toneGen.release()
+        try { toneGen?.release() } catch (_: RuntimeException) { }
     }
 }
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         // Randlos, helle System-Icons auf dunkler Expressive-Fläche
@@ -1386,6 +1414,9 @@ fun GameScreen(
     val context = LocalContext.current
     val gameState = remember { GameState() }
     val audio = remember { HapticAndSound(context) }
+    gameState.onPaddleHit = { audio.hitPaddle() }
+    gameState.onWallBounce = { audio.wallBounce() }
+    gameState.onPointScored = { audio.scorePoint() }
 
     var canvasW by remember { mutableFloatStateOf(0f) }
     var canvasH by remember { mutableFloatStateOf(0f) }

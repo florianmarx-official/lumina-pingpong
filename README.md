@@ -18,7 +18,7 @@ Klassisches Neon-Arcade **Table Tennis / Pong** für Android – mit **Jetpack C
 |---|---|
 | **App-Name** | Lumina PingPong |
 | **applicationId** | `com.luminapingpong.app` |
-| **version** | 1.4.3 (versionCode 18) – Play live: 1.4.2 (17) |
+| **version** | 1.4.4 (versionCode 19) – Play live: 1.4.4 (19) |
 | **Min SDK** | 24 |
 | **Target SDK** | 36 |
 
@@ -63,7 +63,7 @@ Play-Assets liegen in `play/`:
 
 Erstellt mit Grok (xAI) + Imagine – 2026.
 
-## Stand Dezember 2026 (Version 1.4.3 / versionCode 18)
+## Stand Dezember 2026 (Version 1.4.4 / versionCode 19)
 
 | Werkzeug / Bibliothek | Version |
 |---|---|
