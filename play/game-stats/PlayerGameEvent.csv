@@ -1,0 +1,8 @@
+Event Name,Property Name,Property Type
+matchFinished,pointsScored,INT64
+matchFinished,isWinner,BOOL
+matchFinished,difficultyRank,INT64
+matchFinished,rallyCount,INT64
+matchFinished,durationSeconds,INT64
+matchFinished,gameMode,STRING
+progressUpdate,currentProgress,INT64

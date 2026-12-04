@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Keine Werbung / keine Werbe-ID — falls eine Dependency sie einführt, entfernen -->
+    <uses-permission
+        android:name="com.google.android.gms.permission.AD_ID"
+        tools:node="remove" />
+
+    <application
+        android:name=".PingPongApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PingPong"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="36">
+
+        <meta-data
+            android:name="google_analytics_adid_collection_enabled"
+            android:value="false" />
+
+        <!-- Play Games Services project ID (see res/values/games-ids.xml) -->
+        <meta-data
+            android:name="com.google.android.gms.games.APP_ID"
+            android:value="@string/game_services_project_id" />
+
+        <!-- Play Games Sidekick: Griff oben links, nicht auf dem Schläger. -->
+        <meta-data
+            android:name="com.google.android.finsky.deku.OVERLAY_CONFIG"
+            android:resource="@xml/sidekick_config" />
+
+        <!--
+          sensorLandscape: bewusst Landscape-only (Arcade-PingPong).
+          Play empfiehlt freie Ausrichtung für große Displays — Portrait wäre
+          hier unspielbar; große Displays (PC/Tablet) bleiben Landscape + resizeable.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density"
+            android:theme="@style/Theme.PingPong"
+            tools:ignore="LockedOrientationActivity"
+            tools:targetApi="36">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Große Displays / Multi-Window: Layout darf skaliert werden -->
+            <layout
+                android:defaultWidth="900dp"
+                android:defaultHeight="500dp"
+                android:minWidth="320dp"
+                android:minHeight="240dp" />
+        </activity>
+    </application>
+
+</manifest>

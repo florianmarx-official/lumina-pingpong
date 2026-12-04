@@ -1,0 +1,37 @@
+{
+  "leaderboard_overall": {
+    "id": "CgkI7rqY0acbEAIQGw",
+    "name": "PingPong – Gesamtpunkte",
+    "order": "LARGER_IS_BETTER"
+  },
+  "leaderboard_easy": {
+    "id": "CgkI7rqY0acbEAIQHA",
+    "name": "PingPong – Einfach",
+    "order": "LARGER_IS_BETTER"
+  },
+  "leaderboard_medium": {
+    "id": "CgkI7rqY0acbEAIQHQ",
+    "name": "PingPong – Mittel",
+    "order": "LARGER_IS_BETTER"
+  },
+  "leaderboard_hard": {
+    "id": "CgkI7rqY0acbEAIQHg",
+    "name": "PingPong – Schwer",
+    "order": "LARGER_IS_BETTER"
+  },
+  "leaderboard_very_hard": {
+    "id": "CgkI7rqY0acbEAIQHw",
+    "name": "PingPong – Sehr schwer",
+    "order": "LARGER_IS_BETTER"
+  },
+  "leaderboard_extreme": {
+    "id": "CgkI7rqY0acbEAIQIA",
+    "name": "PingPong – Extrem",
+    "order": "LARGER_IS_BETTER"
+  },
+  "leaderboard_impossible": {
+    "id": "CgkI7rqY0acbEAIQIQ",
+    "name": "PingPong – Unmöglich",
+    "order": "LARGER_IS_BETTER"
+  }
+}

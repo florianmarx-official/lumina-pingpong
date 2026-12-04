@@ -1,0 +1,74 @@
+{
+  "achievement_first_win": {
+    "id": "CgkI7rqY0acbEAIQEQ",
+    "name": "Erster Sieg",
+    "icon": "play-games/achievements/ach_first_win.png",
+    "points": 5,
+    "type": "STANDARD"
+  },
+  "achievement_win_easy": {
+    "id": "CgkI7rqY0acbEAIQEg",
+    "name": "Einfach gemeistert",
+    "icon": "play-games/achievements/ach_easy.png",
+    "points": 5,
+    "type": "STANDARD"
+  },
+  "achievement_win_medium": {
+    "id": "CgkI7rqY0acbEAIQEw",
+    "name": "Mittel gemeistert",
+    "icon": "play-games/achievements/ach_medium.png",
+    "points": 10,
+    "type": "STANDARD"
+  },
+  "achievement_win_hard": {
+    "id": "CgkI7rqY0acbEAIQFA",
+    "name": "Schwer gemeistert",
+    "icon": "play-games/achievements/ach_hard.png",
+    "points": 15,
+    "type": "STANDARD"
+  },
+  "achievement_win_very_hard": {
+    "id": "CgkI7rqY0acbEAIQFQ",
+    "name": "Sehr schwer gemeistert",
+    "icon": "play-games/achievements/ach_very_hard.png",
+    "points": 20,
+    "type": "STANDARD"
+  },
+  "achievement_win_extreme": {
+    "id": "CgkI7rqY0acbEAIQFg",
+    "name": "Extrem gemeistert",
+    "icon": "play-games/achievements/ach_extreme.png",
+    "points": 25,
+    "type": "STANDARD"
+  },
+  "achievement_win_impossible": {
+    "id": "CgkI7rqY0acbEAIQFw",
+    "name": "Unmöglich!",
+    "icon": "play-games/achievements/ach_impossible.png",
+    "points": 50,
+    "type": "STANDARD"
+  },
+  "achievement_two_player": {
+    "id": "CgkI7rqY0acbEAIQGA",
+    "name": "Doppelspieler",
+    "icon": "play-games/achievements/ach_two_player.png",
+    "points": 10,
+    "type": "STANDARD"
+  },
+  "achievement_wins_10": {
+    "id": "CgkI7rqY0acbEAIQGQ",
+    "name": "10 Siege",
+    "icon": "play-games/achievements/ach_wins_10.png",
+    "points": 20,
+    "type": "INCREMENTAL",
+    "steps": 10
+  },
+  "achievement_wins_50": {
+    "id": "CgkI7rqY0acbEAIQGg",
+    "name": "50 Siege",
+    "icon": "play-games/achievements/ach_wins_50.png",
+    "points": 50,
+    "type": "INCREMENTAL",
+    "steps": 50
+  }
+}

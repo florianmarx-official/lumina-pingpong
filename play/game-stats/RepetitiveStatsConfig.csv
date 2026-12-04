@@ -1,0 +1,6 @@
+Stat Id,Event Name,Event Property Name,Aggregation Type,Stat Display Name,Stat Description,Filter Property,Filter Operator,Filter Value,Is Competitive,Min limit,Max limit,Icon File Name,Good value direction,Unit
+matches_played,matchFinished,gameMode,COUNT,Spiele,Abgeschlossene Partien,,,,false,,,matches.png,INCREASING,
+matches_won,matchFinished,isWinner,COUNT,Siege,Siege gegen die KI,isWinner,=,true,false,,,wins.png,INCREASING,
+points_scored,matchFinished,pointsScored,SUM,Punkte je Partie,Erspielte Punkte in einer Partie,,,,true,0,1000000,points.png,INCREASING,
+total_rallies,matchFinished,rallyCount,SUM,Ballwechsel,Summe aller Ballwechsel,,,,false,,,rallies.png,INCREASING,
+longest_rally,matchFinished,rallyCount,MAX,Laengste Rallye,Laengste Rallye in einer Partie,,,,true,0,10000,longest.png,INCREASING,

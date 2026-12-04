@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Play Games Services IDs – Lumina PingPong
+  Project/Anwendungs-ID: 938352188782 (geteilt mit Lumina Sudoku PGS)
+-->
+<resources>
+    <string name="game_services_project_id" translatable="false">938352188782</string>
+
+    <!-- Erfolge (standard) – DE Namen in Console -->
+    <string name="achievement_first_win" translatable="false">CgkI7rqY0acbEAIQEQ</string>
+    <string name="achievement_win_easy" translatable="false">CgkI7rqY0acbEAIQEg</string>
+    <string name="achievement_win_medium" translatable="false">CgkI7rqY0acbEAIQEw</string>
+    <string name="achievement_win_hard" translatable="false">CgkI7rqY0acbEAIQFA</string>
+    <string name="achievement_win_very_hard" translatable="false">CgkI7rqY0acbEAIQFQ</string>
+    <string name="achievement_win_extreme" translatable="false">CgkI7rqY0acbEAIQFg</string>
+    <string name="achievement_win_impossible" translatable="false">CgkI7rqY0acbEAIQFw</string>
+    <string name="achievement_two_player" translatable="false">CgkI7rqY0acbEAIQGA</string>
+
+    <!-- Erfolge (inkrementell) -->
+    <string name="achievement_wins_10" translatable="false">CgkI7rqY0acbEAIQGQ</string>
+    <string name="achievement_wins_50" translatable="false">CgkI7rqY0acbEAIQGg</string>
+
+    <!-- Bestenlisten (höher = besser, kumulierte Punkte) -->
+    <string name="leaderboard_overall" translatable="false">CgkI7rqY0acbEAIQGw</string>
+    <string name="leaderboard_easy" translatable="false">CgkI7rqY0acbEAIQHA</string>
+    <string name="leaderboard_medium" translatable="false">CgkI7rqY0acbEAIQHQ</string>
+    <string name="leaderboard_hard" translatable="false">CgkI7rqY0acbEAIQHg</string>
+    <string name="leaderboard_very_hard" translatable="false">CgkI7rqY0acbEAIQHw</string>
+    <string name="leaderboard_extreme" translatable="false">CgkI7rqY0acbEAIQIA</string>
+    <string name="leaderboard_impossible" translatable="false">CgkI7rqY0acbEAIQIQ</string>
+</resources>
