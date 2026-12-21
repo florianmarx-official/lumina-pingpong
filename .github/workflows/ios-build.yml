@@ -1,0 +1,63 @@
+name: iOS Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: iosApp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode.app ]; then
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+          xcrun simctl list devices available
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve simulator
+        id: sim
+        run: |
+          DEST=$(xcodebuild -showdestinations -project LuminaPingPong.xcodeproj -scheme LuminaPingPong | awk -F'name:' '/platform:iOS Simulator/ && /name:iPhone/ { gsub(/,.*/, "", $2); gsub(/^ +| +$/, "", $2); print $2; exit }')
+          if [ -z "$DEST" ]; then
+            DEST="iPhone 16"
+          fi
+          echo "Using simulator: $DEST"
+          echo "name=$DEST" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test
+        run: |
+          xcodebuild \
+            -project LuminaPingPong.xcodeproj \
+            -scheme LuminaPingPong \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.name }}" \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            test
+
+      - name: Build unsigned device app
+        run: |
+          xcodebuild \
+            -project LuminaPingPong.xcodeproj \
+            -scheme LuminaPingPong \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build

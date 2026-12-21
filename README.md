@@ -61,6 +61,22 @@ Play-Assets liegen in `play/`:
 - Multi-Touch: `awaitEachGesture`
 - Keine Backend-Abhängigkeit (lokal)
 
+## iPhone / TestFlight
+
+Native SwiftUI-App unter `iosApp/` (Android-Projekt unverändert).
+
+- Bundle ID: `com.luminapingpong.app`
+- Version: 1.4.4 (Build 19)
+- Game Center: siehe `iosApp/GAME_CENTER_SETUP.md`
+
+```bash
+cd iosApp
+xcodegen generate
+open LuminaPingPong.xcodeproj
+```
+
+Unsigned Device-Build: `CODE_SIGNING_ALLOWED=NO`. CI: `.github/workflows/ios-build.yml`.
+
 Erstellt mit Grok (xAI) + Imagine – 2026.
 
 ## Stand Dezember 2026 (Version 1.4.4 / versionCode 19)
