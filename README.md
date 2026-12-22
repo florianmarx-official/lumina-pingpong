@@ -76,6 +76,7 @@ open LuminaPingPong.xcodeproj
 ```
 
 Unsigned Device-Build: `CODE_SIGNING_ALLOWED=NO`. CI: `.github/workflows/ios-build.yml`.
+Signierter TestFlight-Upload: `.github/workflows/ios-testflight.yml` (`workflow_dispatch`).
 
 Erstellt mit Grok (xAI) + Imagine – 2026.
 

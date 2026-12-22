@@ -70,6 +70,7 @@ Nach einem 1P-Sieg sendet die App den Stufen-Score an die Stufen-Liste **und** a
 1. App ID `com.luminapingpong.app` mit Capability **Game Center**.
 2. Provisioning Profile inkl. Game Center.
 3. In Xcode: Signing Team setzen, Archive, TestFlight.
+4. Oder GitHub Actions: Workflow **iOS TestFlight** (`.github/workflows/ios-testflight.yml`) manuell starten. `ITSAppUsesNonExemptEncryption` ist `false`.
 
 Ohne Game-Center-Einträge startet die App trotzdem; lokale Erfolge unter **Menü → Erfolge** bleiben sichtbar.
 
