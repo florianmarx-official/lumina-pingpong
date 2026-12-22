@@ -11,7 +11,7 @@ name: iOS TestFlight
 
 jobs:
   testflight:
-    runs-on: macos-26
+    runs-on: xcode-27
     env:
       BUNDLE_ID: com.luminapingpong.app
     steps:
@@ -20,10 +20,40 @@ jobs:
 
       - name: Select Xcode
         run: |
+          set -euo pipefail
+          XCODE_APP=""
+
+          # Default on the xcode-27 runner: /Applications/Xcode.app -> Xcode 27.x
           if [ -d /Applications/Xcode.app ]; then
-            sudo xcode-select -s /Applications/Xcode.app
+            DEFAULT_VERSION="$(/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -version | awk 'NR==1 { print $2 }')"
+            case "$DEFAULT_VERSION" in
+              27|27.*)
+                XCODE_APP="/Applications/Xcode.app"
+                ;;
+            esac
           fi
+
+          # Fall back to a versioned Xcode 27 install if the default is not Xcode 27
+          if [ -z "$XCODE_APP" ]; then
+            for candidate in /Applications/Xcode_27*.app; do
+              [ -d "$candidate" ] || continue
+              case "$candidate" in
+                *Release_Candidate*|*beta*|*Beta*|*RC*) continue ;;
+              esac
+              XCODE_APP="$candidate"
+            done
+          fi
+
+          if [ -z "$XCODE_APP" ]; then
+            echo "Xcode 27 was not found on this runner"
+            ls -d /Applications/Xcode*.app 2>/dev/null || true
+            exit 1
+          fi
+
+          echo "Selecting $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP"
           xcodebuild -version
+          xcodebuild -showsdks | grep -E 'iphoneos' || true
 
       - name: Resolve build number
         env:
