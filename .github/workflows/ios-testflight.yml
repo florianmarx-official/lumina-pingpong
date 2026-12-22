@@ -11,7 +11,7 @@ name: iOS TestFlight
 
 jobs:
   testflight:
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       BUNDLE_ID: com.luminapingpong.app
     steps:
